@@ -2,12 +2,16 @@
 AIGC:
     Label: "1"
     ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 56ed4884c4d878f871a1d937bb5c1c32_1ebbf186fb9511f1b02d525400f8a581
-    ReservedCode1: Gqk7OY3TZ2M4RWaV9NWBORg76rgvre3I/N432BfZGjcGWpmLua5CJneWqfWkHiRB8z4GWiEvH8X0ubM2WLAfKhfy2F4FvNBnArLN3RL8FtZMDxx0mnf4++WIb66mxNh4XLltCoB7oqzddG+dJMfau7Bod8JwShgAgP8VZLa6lgy0FKmKaoMcAmaFTJI=
+    ProduceID: 56ed4884c4d878f871a1d937bb5c1c32_4245b563fb9511f1b02d525400f8a581
+    ReservedCode1: D6Rdh4c44q/ep3Gw/OeeiwGPv6hARCidxu1i4/wGQdBa5hZFb3ON7tfkzqJOmTT11wNIMf3Gju5sLLSPQUaq7VJWFFn124MVXwgauKV7cz3GrbiM9QhT5QwFFIzS2H/vql+opb7dppDxSgtCt+CEu/G3RDf8mXGz1dLn3Qh2clo21anENt1wL37E7rc=
     ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 56ed4884c4d878f871a1d937bb5c1c32_1ebbf186fb9511f1b02d525400f8a581
-    ReservedCode2: Gqk7OY3TZ2M4RWaV9NWBORg76rgvre3I/N432BfZGjcGWpmLua5CJneWqfWkHiRB8z4GWiEvH8X0ubM2WLAfKhfy2F4FvNBnArLN3RL8FtZMDxx0mnf4++WIb66mxNh4XLltCoB7oqzddG+dJMfau7Bod8JwShgAgP8VZLa6lgy0FKmKaoMcAmaFTJI=
+    PropagateID: 56ed4884c4d878f871a1d937bb5c1c32_4245b563fb9511f1b02d525400f8a581
+    ReservedCode2: D6Rdh4c44q/ep3Gw/OeeiwGPv6hARCidxu1i4/wGQdBa5hZFb3ON7tfkzqJOmTT11wNIMf3Gju5sLLSPQUaq7VJWFFn124MVXwgauKV7cz3GrbiM9QhT5QwFFIzS2H/vql+opb7dppDxSgtCt+CEu/G3RDf8mXGz1dLn3Qh2clo21anENt1wL37E7rc=
 ---
+
+
+
+简体中文 | [English](README.en.md)
 
 # 白天地图 · 微信小程序
 
@@ -64,7 +68,8 @@ AIGC:
 │   └── payCallback.php              虚拟支付发货推送回调
 ├── docs/                            文档配图
 ├── LICENSE                          MIT
-└── README.md
+├── README.md                        简体中文说明
+└── README.en.md                     英文说明
 ```
 
 ## 快速开始
