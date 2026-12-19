@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 56ed4884c4d878f871a1d937bb5c1c32_6f105cdffb9611f1b02d525400f8a581
+    ReservedCode1: 4N4Oaard+YL8fBwiZxRS2MEBrnolMh6t4je0W+daatQcKXZjsNkg1n+qkx0u8alCCHKrONP52EZtr4xS5bo6zpUNRJ36fiKQSRWx0i9pSUwsJ/EbAUrC0+xffy/pXv1gvZQouVbtgEgeg63EvxjgTQqkhjDfxbx+VjjZZlXA3qbRVpycBoA/Z9Exid8=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 56ed4884c4d878f871a1d937bb5c1c32_6f105cdffb9611f1b02d525400f8a581
+    ReservedCode2: 4N4Oaard+YL8fBwiZxRS2MEBrnolMh6t4je0W+daatQcKXZjsNkg1n+qkx0u8alCCHKrONP52EZtr4xS5bo6zpUNRJ36fiKQSRWx0i9pSUwsJ/EbAUrC0+xffy/pXv1gvZQouVbtgEgeg63EvxjgTQqkhjDfxbx+VjjZZlXA3qbRVpycBoA/Z9Exid8=
+---
+
 [简体中文](README.md) | English
 
 # Bai Di Map · WeChat Mini Program
@@ -127,10 +138,7 @@ Both scripts are for development only and are not bundled into the Mini Program.
 Scan the code in WeChat to try the Mini Program (a WeChat Mini Program code generated from the MP platform):
 
 ![Mini Program code](docs/preview.png)
-
-Original code URL (token based and time limited; regenerate it under Manage → Promote → Mini Program Code if it expires):
-
-<https://mp.weixin.qq.com/wxopen/qrcode?action=show&type=2&fakeid=3812162308&token=351256584>
+ 
 
 ## Support the author
 
