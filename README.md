@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 56ed4884c4d878f871a1d937bb5c1c32_1ebbf186fb9511f1b02d525400f8a581
+    ReservedCode1: Gqk7OY3TZ2M4RWaV9NWBORg76rgvre3I/N432BfZGjcGWpmLua5CJneWqfWkHiRB8z4GWiEvH8X0ubM2WLAfKhfy2F4FvNBnArLN3RL8FtZMDxx0mnf4++WIb66mxNh4XLltCoB7oqzddG+dJMfau7Bod8JwShgAgP8VZLa6lgy0FKmKaoMcAmaFTJI=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 56ed4884c4d878f871a1d937bb5c1c32_1ebbf186fb9511f1b02d525400f8a581
+    ReservedCode2: Gqk7OY3TZ2M4RWaV9NWBORg76rgvre3I/N432BfZGjcGWpmLua5CJneWqfWkHiRB8z4GWiEvH8X0ubM2WLAfKhfy2F4FvNBnArLN3RL8FtZMDxx0mnf4++WIb66mxNh4XLltCoB7oqzddG+dJMfau7Bod8JwShgAgP8VZLa6lgy0FKmKaoMcAmaFTJI=
+---
+
 # 白天地图 · 微信小程序
 
 一个原生微信小程序，基于高德地图 WebService 与和风天气接口，提供地图浏览、路线规划、周边检索、天气预报，并内置会员体系（微信虚拟支付）与广告位方案。
@@ -121,7 +132,11 @@ node tools/smoke.js   # 数据层冒烟：模拟 wx.* 环境直接请求真实�
 
 ## 小程序预览
 
-微信内打开下方链接获取小程序码（该链接带 token，存在时效，失效后请在微信公众平台「管理 → 推广 → 小程序码」重新生成）：
+微信扫码或长按识别即可体验（太阳码，由微信公众平台生成）：
+
+![小程序预览码](docs/preview.png)
+
+原始取码链接（携带 token，存在时效，失效后请在微信公众平台「管理 → 推广 → 小程序码」重新生成）：
 
 <https://mp.weixin.qq.com/wxopen/qrcode?action=show&type=2&fakeid=3812162308&token=351256584>
 
@@ -141,3 +156,4 @@ node tools/smoke.js   # 数据层冒烟：模拟 wx.* 环境直接请求真实�
 - 仓库内所有 Key、AppID、商户号、数据库信息均为占位符，生产部署前必须替换为自己的凭据。
 - 虚拟支付能力需要企业主体资质，个人开发者账号无法开通。
 - 广告位与会员功能涉及平台审核规则，上线前请确认符合微信小程序运营规范。
+*（内容由AI生成，仅供参考）*
