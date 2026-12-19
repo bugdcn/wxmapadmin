@@ -1,0 +1,509 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 搜索 ---------- */
+.search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 20rpx;
+  padding: 0 20rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background-color: #fff;
+}
+
+.search-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+.search-clear {
+  padding: 0 16rpx;
+  font-size: 36rpx;
+  color: #c9cdd4;
+}
+
+.search-go {
+  padding-left: 16rpx;
+  font-size: 28rpx;
+  color: #2a6be0;
+}
+
+/* ---------- 排序 / 视图切换 ---------- */
+.toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 20rpx 16rpx;
+}
+
+.sorts,
+.views {
+  display: flex;
+  flex-direction: row;
+  padding: 6rpx;
+  border-radius: 12rpx;
+  background-color: #fff;
+}
+
+.sort,
+.view {
+  padding: 0 22rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #4e5969;
+  border-radius: 8rpx;
+}
+
+.sort.on,
+.view.on {
+  color: #fff;
+  background-color: #2a6be0;
+}
+
+/* ---------- 分类宫格 ---------- */
+.cats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 20rpx;
+  padding: 16rpx 0;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.cat {
+  width: 20%;
+  padding: 16rpx 0;
+  text-align: center;
+}
+
+.cat:active {
+  opacity: 0.7;
+}
+
+.cat-icon {
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-icon.more {
+  background-color: #f1efe8;
+}
+
+.cat-dots {
+  font-size: 32rpx;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  color: #5f5e5a;
+}
+
+.cat-img {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.cat-text {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #4e5969;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 热门搜索 ---------- */
+.card.hots {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 20rpx;
+  padding: 20rpx 16rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.hot {
+  margin: 8rpx;
+  padding: 10rpx 24rpx;
+  font-size: 24rpx;
+  color: #4e5969;
+  border-radius: 28rpx;
+  background-color: #f5f6f8;
+}
+
+.hot:active {
+  background-color: #eef2fb;
+  color: #2a6be0;
+}
+
+/* ---------- 历史 ---------- */
+.card.list {
+  padding: 0 24rpx;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 88rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:active {
+  opacity: 0.7;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.clear-history {
+  float: right;
+  color: #2a6be0;
+}
+
+/* ---------- 地图视图 ---------- */
+.nmap {
+  width: calc(100% - 40rpx);
+  height: 56vh;
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+}
+
+/* 巡航模式：地图占满整屏 */
+.nmap.full {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* ---------- 自动导航按钮 ---------- */
+.auto-navi {
+  position: absolute;
+  left: 375rpx;
+  margin-left: -100rpx;
+  bottom: calc(130rpx + env(safe-area-inset-bottom));
+  width: 200rpx;
+  height: 80rpx;
+  padding: 0 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 42rpx;
+  background-color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.18);
+}
+
+/* cruise = 跟随巡航，zoom = 保持放大到最大 */
+.auto-navi.cruise {
+  background-color: #2a6be0;
+}
+
+.auto-navi.zoom {
+  background-color: #ff8f1f;
+}
+
+.auto-navi:active {
+  opacity: 0.8;
+}
+
+/* ---------- 方向箭头 ---------- */
+.compass {
+  position: absolute;
+  right: 24rpx;
+  bottom: calc(240rpx + env(safe-area-inset-bottom));
+  width: 112rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compass-dial {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-needle {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.compass-text {
+  margin-top: 6rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 16rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.auto-text {
+  font-size: 28rpx;
+  color: #1f2329;
+  white-space: nowrap;
+}
+
+.auto-navi.cruise .auto-text,
+.auto-navi.zoom .auto-text {
+  color: #fff;
+}
+
+/* ---------- 列表视图 ---------- */
+.list {
+  margin: 0 20rpx;
+  max-height: 60vh;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.poi {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.poi:active {
+  background-color: #f7f8fa;
+}
+
+.poi-photo {
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 20rpx;
+  border-radius: 12rpx;
+  background-color: #f2f3f5;
+}
+
+.poi-icon {
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 20rpx;
+  border-radius: 12rpx;
+  font-size: 44rpx;
+  color: #fff;
+  text-align: center;
+  line-height: 120rpx;
+  background-color: #c9cdd4;
+}
+
+.poi-main {
+  flex: 1;
+  overflow: hidden;
+}
+
+.poi-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.poi-name {
+  font-size: 30rpx;
+  color: #1f2329;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.poi-cat {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+  color: #0f6e56;
+  border-radius: 6rpx;
+  background-color: #e1f5ee;
+}
+
+.poi-addr {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.poi-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.poi-dist {
+  font-size: 24rpx;
+  color: #2a6be0;
+}
+
+.poi-rate {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #ff8f1f;
+}
+
+.poi-open {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.poi-ops {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.poi-op {
+  padding: 8rpx 22rpx;
+  font-size: 24rpx;
+  color: #fff;
+  text-align: center;
+  border-radius: 24rpx;
+  background-color: #2a6be0;
+}
+
+.poi-op.tel {
+  margin-bottom: 12rpx;
+  color: #0f6e56;
+  background-color: #e1f5ee;
+}
+
+.poi-op:active {
+  opacity: 0.7;
+}
+
+.loading {
+  padding: 24rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 更多分类浮层 ---------- */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.more-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 76vh;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 24rpx 24rpx 0 0;
+  background-color: #fff;
+  transform: translateY(100%);
+  transition: transform 0.24s ease-out;
+}
+
+.more-panel.show {
+  transform: translateY(0);
+}
+
+.more-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx 16rpx;
+}
+
+.more-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.more-close {
+  font-size: 26rpx;
+  color: #2a6be0;
+}
+
+.more-body {
+  max-height: 62vh;
+  padding: 0 32rpx;
+}
+
+.more-group {
+  padding-bottom: 20rpx;
+}
+
+.more-group-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16rpx 0 8rpx;
+  font-size: 26rpx;
+  color: #4e5969;
+}
+
+.more-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+}
+
+.more-tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.more-tag {
+  margin: 8rpx 12rpx 8rpx 0;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  color: #4e5969;
+  border-radius: 8rpx;
+  background-color: #f5f6f8;
+}
+
+.more-tag:active {
+  color: #fff;
+  background-color: #2a6be0;
+}

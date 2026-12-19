@@ -1,0 +1,71 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/map/index",
+    "pages/route/index",
+    "pages/route/result",
+    "pages/nearby/index",
+    "pages/poi/index",
+    "pages/weather/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#F2F3F5",
+    "navigationBarBackgroundColor": "#2A6BE0",
+    "navigationBarTitleText": "白天地图",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8A8F99",
+    "selectedColor": "#2A6BE0",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "position": "bottom",
+    "list": [
+      {
+        "pagePath": "pages/map/index",
+        "text": "地图",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home_on.png"
+      },
+      {
+        "pagePath": "pages/route/index",
+        "text": "导航",
+        "iconPath": "assets/tabbar/route.png",
+        "selectedIconPath": "assets/tabbar/route_on.png"
+      },
+      {
+        "pagePath": "pages/nearby/index",
+        "text": "附近",
+        "iconPath": "assets/tabbar/nearby.png",
+        "selectedIconPath": "assets/tabbar/nearby_on.png"
+      },
+      {
+        "pagePath": "pages/weather/index",
+        "text": "天气",
+        "iconPath": "assets/tabbar/weather.png",
+        "selectedIconPath": "assets/tabbar/weather_on.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine_on.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于展示您的位置、规划出行路线和查询当地天气"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "networkTimeout": {
+    "request": 30000
+  },
+  "sitemapLocation": "sitemap.json"
+}

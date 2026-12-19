@@ -1,0 +1,4 @@
+config/config.local.php
+certs/cacert.pem
+logs/
+*.log

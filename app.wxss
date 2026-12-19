@@ -1,0 +1,154 @@
+page {
+  font-size: 28rpx;
+  color: #1f2329;
+  background-color: #f2f3f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* ---------- 通用容器 ---------- */
+.card {
+  margin: 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.card + .card {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.muted {
+  color: #8a8f99;
+}
+
+.small {
+  font-size: 24rpx;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.section-title {
+  padding: 24rpx 32rpx 8rpx;
+  font-size: 26rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  background-color: #2a6be0;
+  color: #fff;
+}
+
+.btn.ghost {
+  background-color: #fff;
+  color: #2a6be0;
+  border: 1rpx solid #2a6be0;
+}
+
+.btn:active {
+  opacity: 0.75;
+}
+
+/* ---------- 空态 / 提示 ---------- */
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #8a8f99;
+}
+
+.source {
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #b0b4bb;
+}
+
+/* ---------- 原生模板广告 ---------- */
+.native-ad-wrap {
+  margin: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.native-ad {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 分享悬浮按钮 ----------
+   地图页：放在 <map> 内，用 cover-view + cover-image + 透明 button；
+   普通页：放在页面根节点，用 view + image + 透明 button。
+   两种结构共用同一套类名，button 覆盖在图标上承接 open-type="share"。 */
+.share-fab {
+  position: absolute;
+  right: 24rpx;
+  bottom: 60rpx;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+}
+
+.share-fab:active {
+  background-color: #eef2fb;
+}
+
+.share-fab-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.share-fab-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  line-height: 84rpx;
+  color: transparent;
+}
+
+.share-fab-btn::after {
+  border: none;
+}
+
+/* 普通页面（非地图）：相对视口固定 */
+.share-fab.fixed {
+  position: fixed;
+  z-index: 20;
+}

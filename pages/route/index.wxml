@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- 起终点 -->
+  <view class="panel">
+    <view class="io">
+      <view class="dot start"></view>
+      <input
+        class="io-input"
+        placeholder="请输入起点"
+        value="{{origin.name}}"
+        data-field="origin"
+        bindfocus="onFocus"
+        bindinput="onInput"
+      ></input>
+      <view class="io-btn" catchtap="useMyLocation">我的位置</view>
+    </view>
+    <view class="line"></view>
+    <view class="io">
+      <view class="dot end"></view>
+      <input
+        class="io-input"
+        placeholder="请输入终点"
+        value="{{destination.name}}"
+        data-field="destination"
+        bindfocus="onFocus"
+        bindinput="onInput"
+      ></input>
+      <view class="io-btn" catchtap="pickOnMap" data-field="{{activeField}}">地图选点</view>
+    </view>
+    <view class="switch" bindtap="switchPlaces">
+      <text class="switch-text">⇅</text>
+    </view>
+  </view>
+
+  <!-- 输入提示 -->
+  <scroll-view class="tips" scroll-y wx:if="{{tips.length}}">
+    <view class="tip" wx:for="{{tips}}" wx:key="index" bindtap="pickTip" data-index="{{index}}">
+      <text class="tip-name">{{item.name}}</text>
+      <text class="tip-addr">{{item.address}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 出行方式 -->
+  <view class="modes" wx:if="{{!tips.length}}">
+    <view
+      class="mode {{mode === item.key ? 'on' : ''}}"
+      wx:for="{{modes}}"
+      wx:key="key"
+      bindtap="pickMode"
+      data-key="{{item.key}}"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="btn search" bindtap="search">查询路线</view>
+
+  <block wx:if="{{!tips.length}}">
+    <!-- 常用地址 -->
+    <view class="section-title">常用地址</view>
+    <view class="card list">
+      <view class="item" bindtap="useCommon" data-key="home">
+        <text class="item-tag home">家</text>
+        <text class="item-name">{{common.home ? common.home.name : '未设置'}}</text>
+        <text class="item-op" catchtap="setCommon" data-key="home">设置</text>
+      </view>
+      <view class="item" bindtap="useCommon" data-key="company">
+        <text class="item-tag company">公司</text>
+        <text class="item-name">{{common.company ? common.company.name : '未设置'}}</text>
+        <text class="item-op" catchtap="setCommon" data-key="company">设置</text>
+      </view>
+    </view>
+
+    <!-- 历史 -->
+    <view class="section-title" wx:if="{{history.length}}">历史路线</view>
+    <view class="card list" wx:if="{{history.length}}">
+      <view class="item" wx:for="{{history}}" wx:key="index" bindtap="useHistory" data-index="{{index}}">
+        <text class="item-tag mode">{{item.modeName}}</text>
+        <text class="item-name">{{item.origin.name}} → {{item.destination.name}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+    <ad-custom class="native-ad" unit-id="{{nativeAd1}}"></ad-custom>
+  </view>
+
+  <view class="source">路线数据来源：高德开放平台</view>
+
+  <!-- 分享悬浮按钮（右下角）：分享给好友 / 右上角菜单分享到朋友圈 -->
+  <view class="share-fab fixed">
+    <image class="share-fab-icon" src="/assets/map/forward.png"></image>
+    <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+  </view>
+</view>

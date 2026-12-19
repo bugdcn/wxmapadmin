@@ -1,0 +1,439 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background-color: #f2f3f5;
+}
+
+/* ---------- 用户信息 ---------- */
+.hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 48rpx 32rpx;
+  color: #fff;
+  background: linear-gradient(160deg, #4a8bf0 0%, #2a6be0 55%, #1f4fa8 100%);
+}
+
+.avatar-btn {
+  width: 128rpx;
+  height: 128rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.85);
+  box-sizing: border-box;
+}
+
+.avatar.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.22);
+  border: 2rpx dashed rgba(255, 255, 255, 0.7);
+}
+
+.avatar-tip {
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.info {
+  flex: 1;
+  margin-left: 28rpx;
+  overflow: hidden;
+}
+
+.nick-input {
+  height: 56rpx;
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #fff;
+}
+
+.tip {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+/* ---------- 猜你喜欢 ---------- */
+.guess {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 20rpx;
+  padding: 8rpx 0;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.guess-item {
+  width: 33.33%;
+  padding: 24rpx 8rpx;
+  text-align: center;
+}
+
+.guess-item:active {
+  opacity: 0.7;
+}
+
+.guess-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin: 0 auto;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guess-img {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.guess-letter {
+  font-size: 36rpx;
+  color: #fff;
+}
+
+.guess-title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: #1f2329;
+}
+
+.guess-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #8a8f99;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 通用列表 ---------- */
+.card.list {
+  margin: 20rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 104rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f6f8;
+  background-color: transparent;
+  text-align: left;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:active {
+  opacity: 0.7;
+}
+
+.item-icon {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 20rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-letter {
+  font-size: 30rpx;
+  color: #fff;
+}
+
+.item-main {
+  flex: 1;
+  overflow: hidden;
+}
+
+.item-title {
+  display: block;
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+.item-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-op {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 8rpx 22rpx;
+  font-size: 24rpx;
+  color: #fff;
+  border-radius: 24rpx;
+  background-color: #2a6be0;
+}
+
+.item-arrow {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 34rpx;
+  color: #c9cdd4;
+}
+
+/* open-type 按钮需要抹掉默认样式 */
+.btn-item {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: 30rpx;
+  line-height: 1.4;
+  border-radius: 0;
+  color: #1f2329;
+  background-color: transparent;
+}
+
+.btn-item::after {
+  border: none;
+}
+
+.btn-item .item-title {
+  flex: 1;
+}
+
+/* ---------- 会员中心 ---------- */
+.vip-card {
+  padding: 28rpx 28rpx 8rpx;
+}
+
+.vip-status {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vip-status-left {
+  flex: 1;
+}
+
+.vip-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.vip-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+.vip-badge {
+  flex-shrink: 0;
+  padding: 8rpx 22rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #8a8f99;
+  border-radius: 999rpx;
+  background-color: #f2f3f5;
+}
+
+.vip-badge-on {
+  color: #fff;
+  background: linear-gradient(135deg, #f5a623 0%, #f76b1c 100%);
+}
+
+.free-ad-note {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid #ffe9c2;
+  border-radius: 12rpx;
+  background-color: #fff8ec;
+}
+
+.free-ad-note-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #b4771f;
+}
+
+.vip-perks {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+}
+
+.vip-perk {
+  margin: 0 16rpx 16rpx 0;
+  padding: 12rpx 18rpx;
+  font-size: 22rpx;
+  color: #4e5969;
+  border-radius: 12rpx;
+  background-color: #f6f7fb;
+}
+
+.vip-block {
+  margin-top: 20rpx;
+}
+
+.vip-block-head {
+  margin-bottom: 18rpx;
+}
+
+.vip-block-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.buy-list {
+  margin: 0 -8rpx;
+}
+
+.buy-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8rpx 16rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background-color: #f6f7fb;
+}
+
+.buy-item-cur {
+  border: 2rpx solid #f5a623;
+  background: linear-gradient(135deg, #fff6e5 0%, #ffebd2 100%);
+}
+
+.buy-info {
+  flex: 1;
+}
+
+.buy-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.buy-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #8a8f99;
+}
+
+.buy-perday {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #f5a623;
+}
+
+.buy-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.buy-tag {
+  margin-bottom: 10rpx;
+  padding: 4rpx 12rpx;
+  font-size: 18rpx;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 8rpx;
+  background: linear-gradient(135deg, #f5a623 0%, #f76b1c 100%);
+}
+
+.buy-btn {
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #f5a623 0%, #f76b1c 100%);
+}
+
+.buy-btn-loading {
+  opacity: 0.6;
+}
+
+.vip-tip {
+  margin-top: 14rpx;
+  font-size: 20rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 推荐应用 / 推荐游戏 宫格 ---------- */
+.promo {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 20rpx;
+  padding: 26rpx 0 6rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.promo-item {
+  width: 33.33%;
+  padding: 6rpx 8rpx 26rpx;
+  text-align: center;
+}
+
+.promo-item:active {
+  opacity: 0.7;
+}
+
+.promo-icon {
+  display: block;
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto;
+  border-radius: 22rpx;
+  background-color: #f2f3f5;
+}
+
+.promo-name {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #1f2329;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

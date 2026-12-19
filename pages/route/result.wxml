@@ -1,0 +1,166 @@
+<view class="page">
+  <map
+    id="routeMap"
+    class="map"
+    subkey="{{subkey}}"
+    layer-style="1"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    skew="{{skew}}"
+    rotate="{{rotate}}"
+    polyline="{{polyline}}"
+    markers="{{markers}}"
+    show-location
+    enable-3D
+    enable-overlooking
+    enable-rotate
+    enable-satellite="{{satellite}}"
+    enable-traffic="{{traffic}}"
+  >
+    <!-- 左上角图层控制：卫星地图 / 实时路况 -->
+    <cover-view class="ctrl left" hidden="{{naviState !== 'off'}}">
+      <cover-view class="ctrl-item {{traffic ? 'on' : ''}}" bindtap="onLayerTap" data-key="traffic">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.traffic}}"
+          data-key="traffic"
+          data-local="/assets/map/traffic.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+      <cover-view class="ctrl-item {{satellite ? 'on' : ''}}" bindtap="onLayerTap" data-key="satellite">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.satellite}}"
+          data-key="satellite"
+          data-local="/assets/map/satellite.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <!-- 右侧缩放 -->
+    <cover-view class="ctrl right" hidden="{{naviState !== 'off'}}">
+      <cover-view class="ctrl-item" bindtap="zoom" data-step="1">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.zoom_in}}"
+          data-key="zoom_in"
+          data-local="/assets/map/zoom_in.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+      <cover-view class="ctrl-item" bindtap="zoom" data-step="-1">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.zoom_out}}"
+          data-key="zoom_out"
+          data-local="/assets/map/zoom_out.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <cover-view class="map-badge" wx:if="{{plan}}">
+      {{modeName}} · {{plan.distanceText}} · {{plan.durationText}}
+    </cover-view>
+
+    <!-- 方向箭头：指针随地图旋转指向正北，下方显示当前朝向 -->
+    <cover-view class="compass" wx:if="{{naviState !== 'off' && compassReady}}">
+      <cover-view class="compass-dial">
+        <cover-image class="compass-needle" style="transform: rotate({{rotate}}deg);" src="/assets/map/needle.png"></cover-image>
+      </cover-view>
+      <cover-view class="compass-text">{{naviHeading}}</cover-view>
+    </cover-view>
+
+    <!-- 自动导航三态：自动导航 -> 退出巡航 -> 恢复视野 -->
+    <cover-view class="auto-navi {{naviState}}" style="bottom: {{naviBottom}}" bindtap="toggleAuto">
+      <cover-view class="auto-text">{{naviText}}</cover-view>
+    </cover-view>
+
+    <!-- 分享悬浮按钮（右下角，避开底部抽屉与指南针） -->
+    <cover-view class="share-fab result-share" hidden="{{naviState !== 'off'}}">
+      <cover-image class="share-fab-icon" src="/assets/map/forward.png"></cover-image>
+      <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+    </cover-view>
+  </map>
+
+  <!-- 非巡航：底部信息抽屉（上拉展开，收起时地图最大） -->
+  <view class="sheet {{expanded ? 'expanded' : ''}}" wx:if="{{naviState !== 'cruise'}}">
+    <scroll-view class="sheet-scroll" scroll-y>
+      <!-- 多方案切换 -->
+      <view class="plans" wx:if="{{plans.length > 1}}">
+        <view
+          class="plan {{index === planIndex ? 'on' : ''}}"
+          wx:for="{{plans}}"
+          wx:key="index"
+          bindtap="pickPlan"
+          data-index="{{index}}"
+        >
+          <text class="plan-label">{{item.label}}</text>
+          <text class="plan-sub">{{item.durationText}} · {{item.distanceText}}</text>
+        </view>
+      </view>
+
+      <!-- 概览 + 详情：仅展开后显示，从展开按钮上方顶出，模块整体上移 -->
+      <block wx:if="{{expanded}}">
+        <view class="card summary">
+          <view class="sum">
+            <text class="sum-num">{{plan.distanceText}}</text>
+            <text class="sum-key">总距离</text>
+          </view>
+          <view class="sum">
+            <text class="sum-num">{{plan.durationText}}</text>
+            <text class="sum-key">预计耗时</text>
+          </view>
+          <view class="sum">
+            <text class="sum-num">{{plan.extraText}}</text>
+            <text class="sum-key">{{mode === 'transit' ? '票价' : '打车费用'}}</text>
+          </view>
+        </view>
+
+        <view class="detail">
+          <view class="detail-title">
+            {{mode === 'transit' ? '换乘详情' : '路线详情'}}
+            <text class="muted small" wx:if="{{mode === 'driving' && plan.trafficLights}}">（{{plan.trafficLights}}个红绿灯）</text>
+            <text class="muted small" wx:if="{{mode === 'transit' && plan.walkingText}}">（{{plan.walkingText}}）</text>
+          </view>
+
+          <!-- 驾车 / 步行 / 骑行 -->
+          <block wx:if="{{mode !== 'transit'}}">
+            <view class="step" wx:for="{{plan.steps}}" wx:key="index">
+              <text class="step-idx">{{index + 1}}</text>
+              <view class="step-body">
+                <text class="step-text">{{item.instruction}}</text>
+                <text class="step-extra" wx:if="{{item.distance >= 50}}">{{item.distance}}米</text>
+              </view>
+            </view>
+          </block>
+
+          <!-- 公交 -->
+          <block wx:else>
+            <view class="seg" wx:for="{{plan.segments}}" wx:key="index">
+              <view class="seg-head">
+                <text class="seg-badge {{item.type}}">{{item.type === 'walk' ? '步行' : item.type === 'rail' ? '铁路' : '乘车'}}</text>
+                <text class="seg-title">{{item.title}}</text>
+              </view>
+              <view class="seg-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+              <view class="seg-desc" wx:if="{{item.stationText}}">{{item.stationText}} · {{item.duration}}</view>
+            </view>
+          </block>
+        </view>
+
+        <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+          <ad-custom class="native-ad" unit-id="{{nativeAd2}}"></ad-custom>
+        </view>
+      </block>
+    </scroll-view>
+
+    <!-- 展开 / 收起：只占右下角一小块，不压住上方的方案文字 -->
+    <view class="fold-bar" bindtap="toggleExpand">
+      <text class="fold-text">{{expanded ? '收起' : '展开'}}</text>
+      <text class="fold-arrow {{expanded ? 'up' : ''}}">^</text>
+    </view>
+  </view>
+</view>

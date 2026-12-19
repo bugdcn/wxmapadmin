@@ -1,0 +1,169 @@
+<view class="page">
+  <!-- 搜索 -->
+  <view class="search">
+    <input
+      class="search-input"
+      placeholder="搜索周边：美食、加油站、地铁站…"
+      value="{{keyword}}"
+      bindinput="onInput"
+      bindconfirm="doSearch"
+    ></input>
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="clear">×</text>
+    <text class="search-go" bindtap="doSearch">搜索</text>
+  </view>
+
+  <!-- 有关键词：排序 + 视图切换（巡航时收起） -->
+  <view class="toolbar" wx:if="{{keyword && naviState !== 'cruise'}}">
+    <view class="sorts">
+      <text class="sort {{sort === 'weight' ? 'on' : ''}}" bindtap="setSort" data-sort="weight">智能排序</text>
+      <text class="sort {{sort === 'distance' ? 'on' : ''}}" bindtap="setSort" data-sort="distance">距离最近</text>
+    </view>
+    <view class="views">
+      <text class="view {{view === 'list' ? 'on' : ''}}" bindtap="setView" data-view="list">列表</text>
+      <text class="view {{view === 'map' ? 'on' : ''}}" bindtap="setView" data-view="map">地图</text>
+    </view>
+  </view>
+
+  <!-- 无关键词：分类 + 热门 + 历史 -->
+  <block wx:if="{{!keyword}}">
+    <view class="cats">
+      <view class="cat" wx:for="{{categories}}" wx:key="keyword" bindtap="pickCategory" data-keyword="{{item.keyword}}">
+        <view class="cat-icon" style="background-color: {{item.color}}">
+          <image class="cat-img" src="/assets/nearby/{{item.icon}}.png"></image>
+        </view>
+        <text class="cat-text">{{item.keyword}}</text>
+      </view>
+      <view class="cat" bindtap="openMore">
+        <view class="cat-icon more">
+          <text class="cat-dots">···</text>
+        </view>
+        <text class="cat-text">更多</text>
+      </view>
+    </view>
+
+    <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+      <ad-custom class="native-ad" unit-id="{{nativeAd1}}"></ad-custom>
+    </view>
+
+    <view class="section-title">热门搜索</view>
+    <view class="card hots">
+      <text
+        class="hot"
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        bindtap="pickCategory"
+        data-keyword="{{item}}"
+      >{{item}}</text>
+    </view>
+
+    <view class="section-title" wx:if="{{history.length}}">
+      搜索历史
+      <text class="clear-history" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="card list" wx:if="{{history.length}}">
+      <view class="item" wx:for="{{history}}" wx:key="*this" bindtap="pickHistory" data-keyword="{{item}}">
+        <text class="item-name">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="source">搜索中心：{{centerName || (needLocate ? '未定位，点「巡航」可定位' : '定位中…')}}</view>
+  </block>
+
+  <!-- 有关键词：结果 -->
+  <block wx:else>
+    <map
+      id="nearbyMap"
+      wx:if="{{view === 'map'}}"
+      class="nmap {{naviState === 'cruise' ? 'full' : ''}}"
+      style="{{naviState === 'cruise' ? 'height:' + mapFullHeight : ''}}"
+      subkey="{{subkey}}"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      skew="{{skew}}"
+      rotate="{{rotate}}"
+      markers="{{markers}}"
+      show-location
+      enable-3D
+      enable-overlooking
+      enable-rotate
+    >
+      <!-- 方向箭头：指针随地图旋转指向正北，下方显示当前朝向 -->
+      <cover-view class="compass" wx:if="{{naviState !== 'off' && compassReady}}">
+        <cover-view class="compass-dial">
+          <cover-image class="compass-needle" style="transform: rotate({{rotate}}deg);" src="/assets/map/needle.png"></cover-image>
+        </cover-view>
+        <cover-view class="compass-text">{{naviHeading}}</cover-view>
+      </cover-view>
+
+      <!-- 自动导航三态：自动导航 -> 退出巡航 -> 恢复视野 -->
+      <cover-view class="auto-navi {{naviState}}" bindtap="toggleAuto">
+        <cover-view class="auto-text">{{naviText}}</cover-view>
+      </cover-view>
+
+      <!-- 分享悬浮按钮（右下角） -->
+      <cover-view class="share-fab">
+        <cover-image class="share-fab-icon" src="/assets/map/forward.png"></cover-image>
+        <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+      </cover-view>
+    </map>
+
+    <scroll-view wx:else class="list" scroll-y bindscrolltolower="loadMore">
+      <view class="poi" wx:for="{{pois}}" wx:key="id" bindtap="openPoi" data-index="{{index}}">
+        <image class="poi-photo" wx:if="{{item.photo}}" src="{{item.photo}}" mode="aspectFill" lazy-load></image>
+        <view class="poi-icon" wx:else>{{item.name[0]}}</view>
+        <view class="poi-main">
+          <view class="poi-top">
+            <text class="poi-name">{{item.name}}</text>
+            <text class="poi-cat" wx:if="{{item.category}}">{{item.category}}</text>
+          </view>
+          <text class="poi-addr">{{item.address || item.type}}</text>
+          <view class="poi-meta">
+            <text class="poi-dist">{{item.distanceText}}</text>
+            <text class="poi-rate" wx:if="{{item.rating}}">{{item.rating}}分</text>
+            <text class="poi-open" wx:if="{{item.openTime}}">{{item.openTime}}</text>
+          </view>
+        </view>
+        <view class="poi-ops">
+          <text class="poi-op tel" wx:if="{{item.tel}}" catchtap="callPoi" data-index="{{index}}">电话</text>
+          <text class="poi-op" catchtap="goPoiRoute" data-index="{{index}}">到这去</text>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!pois.length && !loading}}">没有找到相关地点</view>
+      <view class="loading" wx:if="{{loading}}">加载中…</view>
+      <view class="loading" wx:elif="{{pois.length && pois.length >= total}}">已全部加载</view>
+    </scroll-view>
+  </block>
+
+  <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+    <ad-custom class="native-ad" unit-id="{{nativeAd2}}"></ad-custom>
+  </view>
+
+  <!-- 更多分类浮层 -->
+  <view class="mask" wx:if="{{moreVisible}}" bindtap="closeMore"></view>
+  <view class="more-panel {{moreVisible ? 'show' : ''}}">
+    <view class="more-head">
+      <text class="more-title">全部分类</text>
+      <text class="more-close" bindtap="closeMore">关闭</text>
+    </view>
+    <scroll-view class="more-body" scroll-y>
+      <view class="more-group" wx:for="{{moreCategories}}" wx:key="title">
+        <view class="more-group-title">
+          <text class="more-dot" style="background-color: {{item.color}}"></text>
+          <text>{{item.title}}</text>
+        </view>
+        <view class="more-tags">
+          <text
+            class="more-tag"
+            wx:for="{{item.items}}"
+            wx:for-item="tag"
+            wx:key="*this"
+            bindtap="pickFromMore"
+            data-keyword="{{tag}}"
+          >{{tag}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

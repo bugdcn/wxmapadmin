@@ -1,0 +1,110 @@
+<view class="page">
+  <!-- 商家照片：单张加载失败只显示占位，不再整张剔除 -->
+  <swiper
+    class="photos"
+    wx:if="{{photos.length}}"
+    indicator-dots="{{photos.length > 1}}"
+    indicator-color="rgba(255,255,255,0.5)"
+    indicator-active-color="#ffffff"
+    circular
+  >
+    <swiper-item wx:for="{{photos}}" wx:key="url">
+      <image
+        wx:if="{{item.ok}}"
+        class="photo"
+        src="{{item.url}}"
+        mode="aspectFill"
+        bindtap="previewPhoto"
+        data-index="{{index}}"
+        binderror="onPhotoError"
+      ></image>
+      <view wx:else class="photo photo-fail">
+        <text class="photo-fail-text">{{name[0]}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="photo-empty" wx:else>
+    <text class="photo-empty-text">{{name[0]}}</text>
+  </view>
+  <view class="photo-tip" wx:if="{{photos.length && !photoOk}}">
+    图片暂时无法加载，请检查小程序后台 downloadFile 合法域名配置
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card head">
+    <view class="title-row">
+      <text class="name">{{name}}</text>
+      <text class="cat" wx:if="{{category}}">{{category}}</text>
+    </view>
+    <view class="sub-row">
+      <text class="dist" wx:if="{{distanceText}}">距您 {{distanceText}}</text>
+      <text class="rate" wx:if="{{rating}}">{{rating}}分</text>
+      <text class="cost" wx:if="{{cost}}">人均 ¥{{cost}}</text>
+    </view>
+  </view>
+
+  <!-- 地址 / 电话 -->
+  <view class="card rows">
+    <view class="row">
+      <text class="row-key">地址</text>
+      <text class="row-val">{{address || '暂无地址'}}</text>
+      <view class="row-op" bindtap="copyAddress">复制</view>
+      <view class="row-op primary" bindtap="onRoutesTap">到这去</view>
+    </view>
+    <view class="row" wx:if="{{tel}}">
+      <text class="row-key">电话</text>
+      <text class="row-val">{{tel}}</text>
+      <view class="row-op primary" bindtap="callPhone">拨打</view>
+    </view>
+    <view class="row" wx:if="{{openTime}}">
+      <text class="row-key">营业</text>
+      <text class="row-val">{{openTime}}</text>
+    </view>
+  </view>
+
+  <!-- 位置 -->
+  <map
+    id="poiMap"
+    class="map"
+    subkey="{{subkey}}"
+    layer-style="1"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="16"
+    markers="{{markers}}"
+    show-location
+  >
+    <cover-view class="share-fab">
+      <cover-image class="share-fab-icon" src="/assets/map/forward.png"></cover-image>
+      <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+    </cover-view>
+  </map>
+
+  <!-- 四种出行方式 -->
+  <view class="routes" wx:if="{{routesVisible}}">
+    <view class="section-title">从当前位置出发</view>
+    <view class="loading" wx:if="{{routesLoading}}">正在规划四种出行方式…</view>
+    <block wx:else>
+      <view
+        class="route {{item.ok ? '' : 'off'}}"
+        wx:for="{{routes}}"
+        wx:key="key"
+        bindtap="openRoute"
+        data-key="{{item.key}}"
+      >
+        <text class="route-name">{{item.name}}</text>
+        <block wx:if="{{item.ok}}">
+          <text class="route-main">{{item.durationText}} · {{item.distanceText}}</text>
+          <text class="route-extra">{{item.extraText}}</text>
+        </block>
+        <text class="route-main" wx:else>{{item.error}}</text>
+        <text class="route-go">›</text>
+      </view>
+      <view class="loading" wx:if="{{routesError}}" bindtap="onRoutesTap">{{routesError}}</view>
+    </block>
+  </view>
+
+  <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+    <ad-custom class="native-ad" unit-id="{{nativeAd1}}"></ad-custom>
+  </view>
+</view>

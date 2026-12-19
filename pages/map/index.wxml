@@ -1,0 +1,143 @@
+<view class="page" bindtap="onPageTap">
+  <map
+    id="mainMap"
+    class="map"
+    subkey="{{subkey}}"
+    layer-style="1"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    skew="{{skew}}"
+    rotate="{{rotate}}"
+    show-location
+    show-compass
+    show-scale
+    enable-3D
+    enable-overlooking
+    enable-rotate
+    enable-satellite="{{satellite}}"
+    enable-traffic="{{traffic}}"
+    markers="{{markers}}"
+    bindtap="onMapTap"
+  >
+    <!-- 顶部搜索入口 -->
+    <cover-view class="search-bar" bindtap="goSearch">
+      <cover-image
+        class="search-icon"
+        src="{{icons.search}}"
+        data-key="search"
+        data-local="/assets/map/nearby.png"
+        binderror="onIconError"
+      ></cover-image>
+      <cover-view class="search-text">搜地点、查公交地铁</cover-view>
+    </cover-view>
+
+    <!-- 左侧图层控制（巡航时收起，避免误触）；开关状态由「关闭态 / 开启态」两张图标随状态切换 -->
+    <cover-view class="ctrl left" hidden="{{naviState === 'cruise'}}">
+      <cover-view class="ctrl-item" bindtap="onLayerTap" data-key="traffic">
+        <cover-image
+          class="ctrl-icon layer-icon"
+          hidden="{{traffic}}"
+          src="{{icons.traffic}}"
+          data-key="traffic"
+          data-local="/assets/map/icons/traffic.png"
+          binderror="onIconError"
+        ></cover-image>
+        <cover-image
+          class="ctrl-icon layer-icon"
+          hidden="{{!traffic}}"
+          src="{{icons.trafficActive}}"
+          data-key="trafficActive"
+          data-local="/assets/map/icons/traffic-active.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+      <cover-view class="ctrl-item" bindtap="onLayerTap" data-key="satellite">
+        <cover-image
+          class="ctrl-icon layer-icon"
+          hidden="{{satellite}}"
+          src="{{icons.satellite}}"
+          data-key="satellite"
+          data-local="/assets/map/icons/satellite.png"
+          binderror="onIconError"
+        ></cover-image>
+        <cover-image
+          class="ctrl-icon layer-icon"
+          hidden="{{!satellite}}"
+          src="{{icons.satelliteActive}}"
+          data-key="satelliteActive"
+          data-local="/assets/map/icons/satellite-active.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+      <cover-view class="ctrl-item" bindtap="locate">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.locate}}"
+          data-key="locate"
+          data-local="/assets/map/locate.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <!-- 右侧缩放 -->
+    <cover-view class="ctrl right" hidden="{{naviState === 'cruise'}}">
+      <cover-view class="ctrl-item" bindtap="zoom" data-step="1">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.zoom_in}}"
+          data-key="zoom_in"
+          data-local="/assets/map/zoom_in.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+      <cover-view class="ctrl-item" bindtap="zoom" data-step="-1">
+        <cover-image
+          class="ctrl-icon"
+          src="{{icons.zoom_out}}"
+          data-key="zoom_out"
+          data-local="/assets/map/zoom_out.png"
+          binderror="onIconError"
+        ></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <!-- 方向箭头：指针始终指向正北，随地图旋转而转动，下方显示当前朝向 -->
+    <cover-view class="compass" wx:if="{{naviState !== 'off' && compassReady}}">
+      <cover-view class="compass-dial">
+        <cover-image class="compass-needle" style="transform: rotate({{rotate}}deg);" src="/assets/map/needle.png"></cover-image>
+      </cover-view>
+      <cover-view class="compass-text">{{naviHeading}}</cover-view>
+    </cover-view>
+
+    <!-- 自动导航三态：自动导航 -> 退出巡航 -> 恢复视野 -->
+    <cover-view class="auto-navi {{naviState}}" bindtap="toggleAuto">
+      <cover-view class="auto-text">{{naviText}}</cover-view>
+    </cover-view>
+
+    <!-- 分享悬浮按钮（右下角）：透明 button 承接 open-type="share" -->
+    <cover-view class="share-fab">
+      <cover-image class="share-fab-icon" src="/assets/map/forward.png"></cover-image>
+      <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+    </cover-view>
+  </map>
+
+  <!-- 选点卡片：默认隐藏，点击地图某点后弹出，再点同一位置消失 -->
+  <view class="center-card" wx:if="{{naviState === 'off' && picked}}">
+    <view class="center-addr">
+      <text class="dot"></text>
+      <text class="text">{{picked.name || picked.address}}</text>
+    </view>
+    <view class="center-sub" wx:if="{{picked.name && picked.address}}">{{picked.address}}</view>
+    <view class="center-actions">
+      <view class="act" bindtap="goRoute">
+        <text>到这去</text>
+      </view>
+      <view class="act ghost" bindtap="goNearby">
+        <text>看周边</text>
+      </view>
+    </view>
+    <view class="center-tip">再点一次该位置可收起</view>
+  </view>
+</view>

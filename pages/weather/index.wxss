@@ -1,0 +1,260 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 实时 ---------- */
+.hero {
+  padding: 48rpx 40rpx 40rpx;
+  color: #fff;
+  background: linear-gradient(160deg, #4a8bf0 0%, #2a6be0 55%, #1f4fa8 100%);
+}
+
+.city {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.city-name {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.city-change {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.city:active {
+  opacity: 0.7;
+}
+
+.now {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40rpx;
+}
+
+.now-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin-right: 24rpx;
+}
+
+.now-tmp {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.tmp-num {
+  font-size: 132rpx;
+  line-height: 132rpx;
+  font-weight: 300;
+}
+
+.tmp-unit {
+  font-size: 56rpx;
+  line-height: 72rpx;
+}
+
+.cond {
+  margin-top: 8rpx;
+  text-align: center;
+  font-size: 34rpx;
+}
+
+.meta {
+  margin-top: 12rpx;
+  text-align: center;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.update {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 22rpx;
+  opacity: 0.75;
+}
+
+/* ---------- 24 小时预报 ---------- */
+.hourly-card {
+  margin: 20rpx;
+  padding: 8rpx 24rpx 16rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.hourly {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hourly-inner {
+  display: flex;
+  flex-direction: row;
+  padding: 16rpx 8rpx 8rpx;
+}
+
+.hourly-item {
+  flex-shrink: 0;
+  width: 128rpx;
+  margin-right: 8rpx;
+  padding: 18rpx 0 20rpx;
+  border-radius: 16rpx;
+  background-color: #f7f9fc;
+  text-align: center;
+}
+
+.hourly-time {
+  font-size: 24rpx;
+  color: #6b7787;
+}
+
+.hourly-icon {
+  width: 72rpx;
+  height: 72rpx;
+  margin: 8rpx auto;
+}
+
+.hourly-icon-fb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background-color: #e8f1fb;
+  color: #2a6be0;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.hourly-text {
+  font-size: 22rpx;
+  color: #4a5567;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hourly-temp {
+  margin-top: 6rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.hourly-wind {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 预报 ---------- */
+.forecast {
+  margin: 20rpx;
+  padding: 8rpx 24rpx 16rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.fc-title {
+  padding: 20rpx 0 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.fc {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.fc:last-child {
+  border-bottom: none;
+}
+
+.fc-left {
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.fc-day {
+  display: block;
+  font-size: 28rpx;
+}
+
+.fc-week {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+.fc-icon {
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.fc-icon-fb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  background-color: #e8f1fb;
+  color: #2a6be0;
+  font-size: 26rpx;
+}
+
+.fc-mid {
+  flex: 1;
+  overflow: hidden;
+}
+
+.fc-cond {
+  display: block;
+  font-size: 28rpx;
+}
+
+.fc-night {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+.fc-right {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  text-align: right;
+}
+
+.fc-tmp {
+  display: block;
+  font-size: 28rpx;
+}
+
+.fc-wind {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+/* 未定位时的降级入口：整块可点，提示点击定位 */
+.empty-locate {
+  color: #2a6be0;
+  text-decoration: underline;
+}
+
+.empty-locate:active {
+  opacity: 0.7;
+}

@@ -1,0 +1,200 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 起终点面板 ---------- */
+.panel {
+  position: relative;
+  margin: 20rpx;
+  padding: 8rpx 0;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.io {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 96rpx;
+  padding: 0 24rpx;
+}
+
+.io .dot {
+  width: 16rpx;
+  height: 16rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.io .dot.start {
+  background-color: #00b050;
+}
+
+.io .dot.end {
+  background-color: #e54545;
+}
+
+.io-input {
+  flex: 1;
+  height: 96rpx;
+  font-size: 30rpx;
+}
+
+.io-btn {
+  flex-shrink: 0;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #2a6be0;
+  border-radius: 24rpx;
+  background-color: #eef2fb;
+}
+
+.line {
+  margin-left: 56rpx;
+  height: 1rpx;
+  background-color: #f0f1f3;
+}
+
+.switch {
+  position: absolute;
+  top: 76rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch-text {
+  font-size: 32rpx;
+  color: #2a6be0;
+}
+
+.switch:active {
+  background-color: #eef2fb;
+}
+
+/* ---------- 输入提示 ---------- */
+.tips {
+  max-height: 620rpx;
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.tip {
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.tip:active {
+  background-color: #f7f8fa;
+}
+
+.tip-name {
+  display: block;
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+.tip-addr {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 出行方式 ---------- */
+.modes {
+  display: flex;
+  flex-direction: row;
+  margin: 20rpx;
+  padding: 8rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.mode {
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #4e5969;
+  border-radius: 12rpx;
+}
+
+.mode.on {
+  color: #fff;
+  background-color: #2a6be0;
+}
+
+.search {
+  margin: 0 20rpx;
+}
+
+/* ---------- 列表 ---------- */
+.card.list {
+  padding: 0 24rpx;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 96rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:active {
+  opacity: 0.7;
+}
+
+.item-tag {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  background-color: #8a8f99;
+}
+
+.item-tag.home {
+  background-color: #00b050;
+}
+
+.item-tag.company {
+  background-color: #f5a623;
+}
+
+.item-tag.mode {
+  background-color: #2a6be0;
+}
+
+.item-name {
+  flex: 1;
+  margin: 0 16rpx;
+  font-size: 28rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-op {
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #2a6be0;
+}

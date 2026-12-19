@@ -1,0 +1,77 @@
+<view class="page">
+  <!-- 实时天气 -->
+  <view class="hero">
+    <view class="city" bindtap="changeLocation">
+      <text class="city-name">{{cityName || (needLocate ? '未定位' : '定位中…')}}</text>
+      <text class="city-change">[切换]</text>
+    </view>
+
+    <block wx:if="{{live}}">
+      <view class="now">
+        <image class="now-icon" src="{{live.icon}}" mode="aspectFit"></image>
+        <view class="now-tmp">
+          <text class="tmp-num">{{live.temperature}}</text>
+          <text class="tmp-unit">°</text>
+        </view>
+      </view>
+      <view class="cond">{{live.weather}}</view>
+      <view class="meta">湿度 {{live.humidity}}% · {{live.windDirection}}风 {{live.windPower}}级</view>
+    </block>
+    <view class="update" wx:if="{{updateTime}}">{{updateTime}} 更新</view>
+  </view>
+
+  <!-- 未来 24 小时（和风天气） -->
+  <view class="card hourly-card" wx:if="{{hourly.length}}">
+    <view class="fc-title">未来24小时天气</view>
+    <scroll-view class="hourly" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="hourly-inner">
+        <view class="hourly-item" wx:for="{{hourly}}" wx:key="index">
+          <view class="hourly-time">{{item.time}}</view>
+          <image wx:if="{{item.icon}}" class="hourly-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <view wx:else class="hourly-icon hourly-icon-fb">{{item.iconChar}}</view>
+          <view class="hourly-text">{{item.text}}</view>
+          <view class="hourly-temp">{{item.temp}}°</view>
+          <view class="hourly-wind">{{item.windDir}}{{item.windScale}}级</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 未来预报 -->
+  <view class="card forecast">
+    <view class="fc-title">未来 {{casts.length}} 天预报</view>
+    <view class="fc" wx:for="{{casts}}" wx:key="date">
+      <view class="fc-left">
+        <text class="fc-day">{{item.dateText}}</text>
+        <text class="fc-week">{{item.weekText}}</text>
+      </view>
+      <image wx:if="{{item.day.icon}}" class="fc-icon" src="{{item.day.icon}}" mode="aspectFit"></image>
+      <view wx:else class="fc-icon fc-icon-fb">{{item.day.iconChar || '天'}}</view>
+      <view class="fc-mid">
+        <text class="fc-cond">{{item.day.weather}}</text>
+        <text class="fc-night">夜间 {{item.night.weather}}</text>
+      </view>
+      <view class="fc-right">
+        <text class="fc-tmp">{{item.night.temp}}° ~ {{item.day.temp}}°</text>
+        <text class="fc-wind">{{item.day.wind}} {{item.day.power}}级</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty empty-locate" wx:if="{{needLocate && !live}}" bindtap="onLocateTap">
+    未获取到当前位置，点击定位查看当地天气
+  </view>
+  <view class="empty" wx:elif="{{!loading && !live}}">天气加载失败，下拉可重试</view>
+
+  <view class="native-ad-wrap" wx:if="{{nativeAdVisible}}">
+    <ad-custom class="native-ad" unit-id="{{nativeAd2}}"></ad-custom>
+  </view>
+
+  <view class="source">天气数据来源：高德实况 / 和风预报</view>
+
+  <!-- 分享悬浮按钮（右下角） -->
+  <view class="share-fab fixed">
+    <image class="share-fab-icon" src="/assets/map/forward.png"></image>
+    <button class="share-fab-btn" open-type="share" aria-label="分享">.</button>
+  </view>
+</view>

@@ -1,0 +1,226 @@
+.page {
+  padding-bottom: 40rpx;
+  background-color: #f2f3f5;
+}
+
+/* ---------- 照片 ---------- */
+.photos {
+  width: 100%;
+  height: 400rpx;
+}
+
+.photo {
+  width: 100%;
+  height: 400rpx;
+}
+
+/* 单张图加载失败时的占位 */
+.photo-fail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dfe3e8;
+}
+
+.photo-fail-text {
+  font-size: 80rpx;
+  color: #fff;
+}
+
+.photo-tip {
+  padding: 12rpx 24rpx;
+  font-size: 22rpx;
+  color: #b0b3ba;
+  text-align: center;
+}
+
+.photo-empty {
+  width: 100%;
+  height: 260rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dfe3e8;
+}
+
+.photo-empty-text {
+  font-size: 80rpx;
+  color: #fff;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  margin: 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.name {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.cat {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+  color: #0f6e56;
+  border-radius: 8rpx;
+  background-color: #e1f5ee;
+}
+
+.sub-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.dist {
+  font-size: 24rpx;
+  color: #2a6be0;
+}
+
+.rate {
+  margin-left: 20rpx;
+  font-size: 24rpx;
+  color: #ff8f1f;
+}
+
+.cost {
+  margin-left: 20rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+/* ---------- 地址 / 电话 ---------- */
+.rows {
+  padding: 0 24rpx;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row-key {
+  flex-shrink: 0;
+  width: 72rpx;
+  font-size: 26rpx;
+  color: #8a8f99;
+}
+
+.row-val {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #1f2329;
+}
+
+.row-op {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #1f2329;
+  border-radius: 24rpx;
+  background-color: #f2f3f5;
+}
+
+.row-op.primary {
+  color: #fff;
+  background-color: #2a6be0;
+}
+
+.row-op:active {
+  opacity: 0.7;
+}
+
+/* ---------- 地图 ---------- */
+.map {
+  width: calc(100% - 40rpx);
+  height: 360rpx;
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+}
+
+/* ---------- 路线 ---------- */
+.routes {
+  margin: 20rpx;
+}
+
+.section-title {
+  padding: 8rpx 4rpx 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.route {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+.route:active {
+  background-color: #f7f8fa;
+}
+
+.route.off {
+  opacity: 0.6;
+}
+
+.route-name {
+  flex-shrink: 0;
+  width: 88rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.route-main {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2329;
+}
+
+.route-extra {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+.route-go {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 34rpx;
+  color: #c9cdd4;
+}
+
+.loading {
+  padding: 16rpx 4rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
