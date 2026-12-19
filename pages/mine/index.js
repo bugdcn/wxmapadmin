@@ -230,11 +230,14 @@ Page({
     user.logPermission('跳转小程序', item.name + '（' + item.appid + '）');
 
     wx.navigateToMiniProgram({
-      appid: item.appid,
-      path: item.path || '',
-      envVersion: 'release',
-      fail(err) {
-        wx.showToast({ title: '打开失败，请稍后重试', icon: 'none' });
+      appId: item.appid,          // 参数名修正为官方写法
+  path: item.path || '',
+  envVersion: 'release',
+  fail(err) {
+    const msg = (err && err.errMsg) || '';
+    console.warn('[openMiniProgram] fail', item.appid, msg); // 打印真实错误码/原因
+    if (msg.indexOf('cancel') !== -1) return;                // 用户点取消不弹失败提示
+    wx.showToast({ title: '打开失败，请稍后重试', icon: 'none' });
       }
     });
   },
